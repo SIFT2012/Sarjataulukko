@@ -11,7 +11,7 @@ Tiedot tulevat [Aktia tulospalvelusta](https://tulospalvelu.finnhandball.net/tea
 
 ## Miten tiedot päivittyvät
 
-GitHub Actions ajaa `scripts/scrape.mjs`-skriptin ajastetusti (arkisin kerran päivässä klo 22.17, viikonloppuisin tunnin välein klo 8–22). Skripti avaa tulospalvelun sivut oikealla selaimella (Playwright), lukee ottelut, tilastot ja taulukon, ja tallentaa ne tiedostoon `public/data.json`. Sen jälkeen sivu julkaistaan GitHub Pagesiin.
+GitHub Actions ajaa `scripts/scrape.mjs`-skriptin ajastetusti: SIF:n pelipäivinä tunnin välein klo 9–20 ja lisäksi joka päivä kerran klo 22.17 (Suomen talviaikaa; kesällä tuntia myöhemmin). Skripti avaa tulospalvelun sivut oikealla selaimella (Playwright), lukee ottelut, tilastot ja taulukon, ja tallentaa ne tiedostoon `public/data.json`. Sen jälkeen sivu julkaistaan GitHub Pagesiin.
 
 Päivityksen voi käynnistää myös käsin: **Actions → Päivitä tiedot ja julkaise → Run workflow**.
 

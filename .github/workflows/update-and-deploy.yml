@@ -5,11 +5,11 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Arkisin kerran päivässä klo 22.17 Suomen aikaa (20.17 UTC, kesällä 23.17),
-    # jolloin arki-illan pelit ovat jo pelattu.
-    # Viikonloppuisin tunnin välein klo 8–22, jolloin pelejä on eniten.
-    - cron: '17 20 * * 1-5'
-    - cron: '17 6-20 * * 0,6'
+    # Pelipäivinä tunnin välein klo 9.17–20.17 Suomen aikaa (talviaika; kesällä tunnin myöhemmin).
+    # Ajo käynnistyy joka päivä, mutta lopetetaan heti, jos SIF:llä ei ole peliä tänään.
+    - cron: '17 7-18 * * *'
+    # Kerran päivässä joka tapauksessa klo 22.17 Suomen aikaa.
+    - cron: '17 20 * * *'
 
 permissions:
   contents: write
@@ -23,26 +23,45 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.gameday.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Tarkista pelipäivä
+        id: gameday
+        # Tuntiajastus jatkuu vain, jos tänään on SIF:n peli. Muut ajot jatkuvat aina.
+        if: github.event.schedule == '17 7-18 * * *'
+        run: |
+          node -e '
+            const d = require("./public/data.json");
+            const t = new Intl.DateTimeFormat("fi-FI", { timeZone: "Europe/Helsinki", day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date());
+            const today = t.split(".").map(x => x.padStart(2, "0")).join(".");
+            const games = [...d.played, ...d.upcoming].filter(m => m.d === today && m.t);
+            console.log(`Tänään ${today}: ${games.length ? games.map(m => m.h + "–" + m.a + " " + m.t).join(", ") : "ei peliä"}`);
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `skip=${games.length ? "false" : "true"}\n`);
+          '
+
       - uses: actions/setup-node@v4
+        if: steps.gameday.outputs.skip != 'true'
         with:
           node-version: 22
 
       - name: Asenna Playwright
+        if: steps.gameday.outputs.skip != 'true'
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
 
       - name: Hae tiedot tulospalvelusta
         id: scrape
+        if: steps.gameday.outputs.skip != 'true'
         # Jos haku epäonnistuu, julkaistaan edelliset tiedot.
         continue-on-error: true
         run: node scripts/scrape.mjs
 
       - name: Tallenna muuttuneet tiedot
-        if: steps.scrape.outcome == 'success'
+        if: steps.gameday.outputs.skip != 'true' && steps.scrape.outcome == 'success'
         run: |
           if git diff --quiet public/data.json; then
             echo "Ei muutoksia."
@@ -55,13 +74,16 @@ jobs:
           fi
 
       - uses: actions/configure-pages@v5
+        if: steps.gameday.outputs.skip != 'true'
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.gameday.outputs.skip != 'true'
         with:
           path: public
 
   deploy:
     needs: update
+    if: needs.update.outputs.skip != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
