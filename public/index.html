@@ -204,14 +204,15 @@ function vOttelu(id){
  const hs=sum(m.P[0],'s'),as=sum(m.P[1],'s');
  const hsv=sum(m.G[0],'sv'),asv=sum(m.G[1],'sv');
  const hu=sum(m.P[0],'u'),au=sum(m.P[1],'u');
+ const has=m.P[0].length+m.P[1].length>0;
  app.innerHTML=`<button class="back" data-go="ottelut">← Ottelut</button>
  <div class="card score"><div class="teams"><h3>${esc(m.h)}</h3><div class="big">${m.hs}–${m.as}</div><h3>${esc(m.a)}</h3></div>
- <div class="meta">Puoliajat ${m.per.map(esc).join(' · ')}<br>${WD[pd(m.d).getDay()]} ${esc(m.d)} klo ${esc(m.t)} · ${esc(m.v||'')} · ottelu ${esc(m.no)}</div>
+ <div class="meta">${m.per.length?'Puoliajat '+m.per.map(esc).join(' · ')+'<br>':''}${WD[pd(m.d).getDay()]} ${esc(m.d)} klo ${esc(m.t)} · ${esc(m.v||'')} · ottelu ${esc(m.no)}</div>
  <a class="tpl" href="${TP}/match/${m.id}" target="_blank" rel="noopener">Avaa ottelu tulospalvelussa ↗</a>
- <div class="bars">${bar('Heitot',hs,as)}${bar('Heittoteho',m.hs/(hs||1),m.as/(as||1),x=>Math.round(x*100)+'%')}${bar('Torjunnat',hsv,asv)}${bar('2 min jäähyt',hu,au)}</div></div>
- <div class="sec"><h2>${esc(m.h)}</h2>${ptable(m.P[0])}${gtable(m.G[0])}</div>
- <div class="sec"><h2>${esc(m.a)}</h2>${ptable(m.P[1])}${gtable(m.G[1])}</div>`;
- scrollTo(0,0);
+ ${has?`<div class="bars">${bar('Heitot',hs,as)}${hs&&as?bar('Heittoteho',m.hs/hs,m.as/as,x=>Math.round(x*100)+'%'):''}${bar('Torjunnat',hsv,asv)}${bar('2 min jäähyt',hu,au)}</div>`:''}</div>
+ ${has?`<div class="sec"><h2>${esc(m.h)}</h2>${ptable(m.P[0])}${gtable(m.G[0])}</div>
+ <div class="sec"><h2>${esc(m.a)}</h2>${ptable(m.P[1])}${gtable(m.G[1])}</div>`:'<p class="note">Ottelun tilastot eivät ole vielä saatavilla. Ne päivittyvät seuraavassa haussa.</p>'}`;
+ scrollTo(0,Math.max(0,app.getBoundingClientRect().top+scrollY-8));
 }
 function route(){
  const h=location.hash.slice(1)||'ottelut';

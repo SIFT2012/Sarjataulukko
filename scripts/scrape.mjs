@@ -71,25 +71,35 @@ async function clickText(page, text) {
 }
 
 async function readStats(page, id) {
-  await page.goto(`${BASE}/match/${id}/statistics`, { waitUntil: 'networkidle' });
-  for (let i = 0; i < 30; i++) {
-    if (await page.locator('main table').count() >= 2) break;
-    await wait(500);
+  // Odotetaan, kunnes pelaajatilastotaulukot (sarake "H%") ovat oikeasti latautuneet.
+  // Yritetään uudelleen, jos sivu ei ehdi latautua.
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    await page.goto(`${BASE}/match/${id}/statistics`, { waitUntil: 'networkidle' });
+    for (let i = 0; i < 40; i++) {
+      const n = await page.evaluate(() =>
+        [...document.querySelectorAll('main table')].filter(t => t.rows[0]?.innerText.includes('H%')).length);
+      if (n >= 2) break;
+      await wait(500);
+    }
+    await wait(800);
+    const st = await page.evaluate(() => {
+      const main = document.querySelector('main');
+      const text = main.innerText;
+      const tables = [...main.querySelectorAll('table')]
+        .map(t => [...t.rows].map(r => [...r.cells].map(c => c.innerText.trim())));
+      return {
+        text,
+        no: (text.match(/Ottelu (\d+)/) || [])[1] || '',
+        date: (text.match(/(\d{2}\.\d{2}\.\d{4})/) || [])[1] || '',
+        done: /PELATTU/.test(text),
+        tables,
+      };
+    });
+    const playerTables = st.tables.filter(t => t[0]?.join(',').includes('H%')).length;
+    if (playerTables >= 2 || !st.done) return st;
+    console.log(`  ottelu ${id}: tilastot eivät latautuneet (yritys ${attempt}/3)`);
   }
-  await wait(500);
-  return page.evaluate(() => {
-    const main = document.querySelector('main');
-    const text = main.innerText;
-    const tables = [...main.querySelectorAll('table')]
-      .map(t => [...t.rows].map(r => [...r.cells].map(c => c.innerText.trim())));
-    return {
-      text,
-      no: (text.match(/Ottelu (\d+)/) || [])[1] || '',
-      date: (text.match(/(\d{2}\.\d{2}\.\d{4})/) || [])[1] || '',
-      done: /PELATTU/.test(text),
-      tables,
-    };
-  });
+  return null;
 }
 
 const num = x => (x === '–' || x === '' || x == null ? 0 : +x);
@@ -131,12 +141,23 @@ async function main() {
   }
   if (!items.size) throw new Error('Otteluita ei löytynyt – sivun rakenne on ehkä muuttunut.');
 
+  let old = null;
+  try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
+
   // 2. Pelattujen otteluiden tilastot
   const played = [], upcoming = [];
   let standings = null;
   for (const it of [...items.values()]) {
     if (it.hs == null) { upcoming.push({ id: it.id, d: it.d, t: it.t, h: it.h, a: it.a, v: it.v }); continue; }
     const st = await readStats(page, it.id);
+    if (!st) {
+      // Tilastot eivät latautuneet: käytetään edellisen haun tietoja, jos ne ovat olemassa.
+      const prev = old?.played?.find(m => m.id === it.id && m.P?.[0]?.length);
+      played.push(prev ? { ...prev, hs: it.hs, as: it.as } :
+        { id: it.id, no: '', d: it.d, t: it.t, h: it.h, hs: it.hs, a: it.a, as: it.as, v: it.v, per: [], P: [[], []], G: [[], []] });
+      console.log(`  ${it.h} ${it.hs}–${it.as} ${it.a} (tilastot ${prev ? 'edellisestä hausta' : 'puuttuvat'})`);
+      continue;
+    }
     if (!st.done) { upcoming.push({ id: it.id, d: it.d, t: it.t, h: it.h, a: it.a, v: it.v }); continue; }
     const p = parseTables(st.tables);
     if (p.standings) standings = p.standings;
@@ -146,7 +167,7 @@ async function main() {
 
   // 3. Sarjataulukko (jos ei vielä pelattuja otteluita, käytetään vanhaa)
   if (!standings) {
-    try { standings = JSON.parse(await readFile(OUT, 'utf8')).standings; } catch { standings = []; }
+    standings = old?.standings || [];
   }
 
   await browser.close();
@@ -157,8 +178,6 @@ async function main() {
 
   const content = { team: TEAM, teamName: TEAM_NAME, category: CATEGORY, season: SEASON, standings, played, upcoming };
   // Aikaleima vaihtuu vain, kun tiedot oikeasti muuttuvat (ei turhia committeja).
-  let old = null;
-  try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
   if (old) {
     const { updated, ...rest } = old;
     if (JSON.stringify(rest) === JSON.stringify(content)) { console.log('Ei muutoksia.'); return; }
