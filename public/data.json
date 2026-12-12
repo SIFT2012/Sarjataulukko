@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-12T14:40:00+02:00",
+ "updated": "2026-12-12T13:14:46.392Z",
  "team": "SIF",
  "teamName": "Sjundeå IF",
- "category": "C-tytöt 12 kilpasarja",
+ "category": "C-TYTÖT 12 KILPASARJA",
  "season": "2026-27",
  "standings": [
   [
@@ -2781,10 +2781,9 @@
   {
    "id": 527191,
    "d": "11.01.2027",
-   "t": "",
    "h": "SIF",
    "a": "Atlas",
-   "v": "Aika ja paikka vahvistamatta (viikko 11.–17.1.)"
+   "v": "Aika ja paikka vahvistamatta (viikko 11.-17.01.2027)"
   },
   {
    "id": 527202,
@@ -2816,7 +2815,7 @@
    "t": "10:30",
    "h": "BK-46",
    "a": "SIF",
-   "v": "Karjaan Urheiluhalli"
+   "v": "Karjaan Urheiluhalli - Karis idrottshall"
   },
   {
    "id": 527224,
