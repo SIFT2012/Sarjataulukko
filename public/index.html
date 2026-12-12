@@ -32,11 +32,11 @@ th:first-child,td:first-child{text-align:left;color:var(--mute);width:2.2em}
 <body>
 
 <style>
-header{background:#0a5a2c url(hero.svg) right center/cover no-repeat;color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 0;border-bottom:4px solid var(--acc)}
+header{background:linear-gradient(180deg,rgba(3,28,14,.55),rgba(3,28,14,.15) 45%,rgba(3,28,14,.55)),#0a5a2c url(banner-900.webp) 50% 20%/cover no-repeat;color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 0;border-bottom:4px solid var(--acc)}
 header .top{display:flex;align-items:center;gap:14px}
 .badge{width:52px;height:52px;border-radius:50%;background:var(--acc);color:#0a5a2c;display:grid;place-items:center;font:800 20px "Barlow Condensed",Barlow,sans-serif;flex:none}
 header h1{font-size:34px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
-header p{margin:2px 0 0;color:#c8e3cf;font-size:14px}
+header p{margin:2px 0 0;color:#e4f2e8;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
 .hcard{background:rgba(4,48,26,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border-radius:14px;padding:12px 14px;cursor:pointer;border:0;text-align:left}
 .hcard small{color:#c8e3cf;font-size:12px;display:block}
@@ -50,6 +50,7 @@ nav a{flex:1;text-align:center;padding:12px 4px;color:#c8e3cf;text-decoration:no
 nav a.on{color:#fff;border-color:var(--acc)}
 nav a:focus-visible{outline:2px solid #fff}
 @media(max-width:420px){.hero{grid-template-columns:1fr}}
+@media(min-width:700px){header{background-image:linear-gradient(180deg,rgba(3,28,14,.55),rgba(3,28,14,.15) 45%,rgba(3,28,14,.55)),url(banner.webp);background-position:50% 30%}}
 </style>
 <header>
  <div class="wrap">
