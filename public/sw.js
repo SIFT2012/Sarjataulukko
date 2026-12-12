@@ -1,5 +1,5 @@
 // Sovelluksen runko välimuistiin; data.json haetaan aina ensin verkosta.
-const CACHE = 'sif-ct12-v4';
+const CACHE = 'sif-ct12-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'banner-900.webp', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
