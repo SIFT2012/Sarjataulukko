@@ -5,9 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Klo 05–21 Suomen aikaa (UTC 03–19) kolmen tunnin välein ja
-    # viikonloppuisin tunnin välein, jolloin pelejä on eniten.
-    - cron: '17 3-19/3 * * 1-5'
+    # Arkisin kerran päivässä klo 22.17 Suomen aikaa (20.17 UTC, kesällä 23.17),
+    # jolloin arki-illan pelit ovat jo pelattu.
+    # Viikonloppuisin tunnin välein klo 8–22, jolloin pelejä on eniten.
+    - cron: '17 20 * * 1-5'
     - cron: '17 6-20 * * 0,6'
 
 permissions:
