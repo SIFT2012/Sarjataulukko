@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIF CT12</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a5a2c">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SIF CT12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f7f2,#0b1610);--card:light-dark(#fff,#13241a);--ink:light-dark(#10241a,#e9f2eb);--mute:light-dark(#5a6a5e,#9db3a3);--line:light-dark(#dde5da,#24382b);--navy:#0a5a2c;--acc:#ffd100;--green:light-dark(#0a5a2c,#5fd38a);--win:light-dark(#15803d,#4ade80);--loss:light-dark(#b91c1c,#f87171);--draw:light-dark(#a16207,#facc15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:12px}
+th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
+th:first-child,td:first-child{text-align:left;color:var(--mute);width:2.2em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 0;border-bottom:4px solid var(--acc)}
+header .top{display:flex;align-items:center;gap:14px}
+.badge{width:52px;height:52px;border-radius:50%;background:var(--acc);color:#0a5a2c;display:grid;place-items:center;font:800 20px "Barlow Condensed",Barlow,sans-serif;flex:none}
+header h1{font-size:34px}
+header p{margin:2px 0 0;color:#c8e3cf;font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.hcard{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;cursor:pointer;border:0;text-align:left}
+.hcard small{color:#c8e3cf;font-size:12px;display:block}
+.hcard .num{font-size:30px;margin:4px 0 2px}
+.hcard .sub{font-size:13px;color:#e4f2e8}
+.top4{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;font-size:15px}
+.top4 li{display:flex;justify-content:space-between;gap:8px;padding:1px 6px;border-radius:6px}
+.top4 li.me{background:var(--acc);color:#0a5a2c;font-weight:700}
+nav{display:flex;gap:4px;margin-top:16px}
+nav a{flex:1;text-align:center;padding:12px 4px;color:#c8e3cf;text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+nav a.on{color:#fff;border-color:var(--acc)}
+nav a:focus-visible{outline:2px solid #fff}
+@media(max-width:420px){.hero{grid-template-columns:1fr}}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top"><div class="badge">SIF</div><div><h1>SIF C-tytöt 12</h1><p>Kilpasarja 2026–27 · Sjundeå IF</p></div></div>
+  <div class="hero" id="hero"></div>
+  <nav id="nav">
+   <a href="#ottelut" data-v="ottelut">Ottelut</a>
+   <a href="#taulukko" data-v="taulukko">Taulukko</a>
+   <a href="#pelaajat" data-v="pelaajat">Pelaajat</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+main{padding:18px 0 40px}
+.sec h2{font-size:24px;margin:20px 0 10px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;max-width:340px}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-weight:600;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
+.list{display:grid;gap:8px;margin-top:14px}
+.m{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
+.m:focus-visible{outline:2px solid var(--green)}
+.m .d{font-size:13px;color:var(--mute);line-height:1.3}
+.m .d b{display:block;color:var(--ink);font:700 18px "Barlow Condensed",Barlow,sans-serif}
+.m .t{font-weight:600;line-height:1.35}
+.m .t .s{font-weight:700}
+.m .v{font-size:13px;color:var(--mute);margin-top:2px}
+.m .r{font:700 22px "Barlow Condensed",Barlow,sans-serif;text-align:right}
+.res{display:inline-block;min-width:26px;text-align:center;border-radius:6px;font:700 13px Barlow;padding:2px 6px;color:#fff;margin-top:4px}
+.W{background:var(--win)}.L{background:var(--loss)}.D{background:var(--draw)}
+:root .W,:root .L,:root .D{color:light-dark(#fff,#0d1420)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 10px}
+tr.me td{font-weight:700;background:light-dark(#fff6c7,#2b2a10)}
+tr.ff td:first-child{box-shadow:inset 4px 0 0 var(--green)}
+tr.cut td{border-bottom:2px dashed var(--green)}
+.ffl{display:inline-block;font:600 11px Barlow;color:var(--green);margin-left:6px}
+.ffbox{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+.ffbox b{font:700 20px 'Barlow Condensed',Barlow,sans-serif;color:var(--acc)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.back{border:0;background:none;color:var(--green);font-weight:600;padding:10px 0;min-height:44px;cursor:pointer}
+.score{text-align:center;padding:16px 0 6px}
+.score .teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.score h3{font-size:22px}
+.score .big{font:800 52px "Barlow Condensed",Barlow,sans-serif;letter-spacing:1px}
+.score .meta{color:var(--mute);font-size:14px;margin-top:6px}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
+.bar .l{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bar .l i{display:block;height:100%}
+.lbl{font-size:12px;color:var(--mute);text-align:center;margin-bottom:-4px}
+</style>
+<main class="wrap" id="app"></main>
+
+<footer class="wrap" style="padding:0 16px 32px;font-size:13px;color:var(--mute)"><span id="upd"></span> · <a href="https://tulospalvelu.finnhandball.net/team/104361/results" style="color:inherit">Avaa tulospalvelu</a></footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[d,m,y]=s.split('.').map(Number);return new Date(y,m-1,d)};
+const fd=s=>{const[d,m]=s.split('.');return +d+'.'+ +m+'.'};
+const WD=['su','ma','ti','ke','to','pe','la'];
+const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
+
+let M,U,S,D;
+function load(d){D=d;
+ M=d.played.map(m=>Object.assign({},m));
+ M.forEach(m=>{m.home=m.h===d.team;m.us=m.home?m.hs:m.as;m.them=m.home?m.as:m.hs;m.opp=m.home?m.a:m.h;m.res=m.us>m.them?'W':m.us<m.them?'L':'D'});
+ U=d.upcoming;S=d.standings;}
+const RL={W:'V',L:'H',D:'T'};
+
+let PT,GT,last;
+const today=new Date();today.setHours(0,0,0,0);
+function totals(){
+// season player totals
+PT={};GT={};
+M.forEach(m=>{const s=m.home?0:1;
+ m.P[s].forEach(p=>{const t=PT[p.nm]||(PT[p.nm]={n:p.n,nm:p.nm,gp:0,g:0,p7:0,s:0,u:0,v:0});t.gp++;t.g+=p.g;t.p7+=p.p7;t.s+=p.s;t.u+=p.u;t.v+=p.v;});
+ m.G[s].forEach(p=>{const t=GT[p.nm]||(GT[p.nm]={n:p.n,nm:p.nm,gp:0,sv:0,ga:0});t.gp++;t.sv+=p.sv;t.ga+=p.ga;});});
+
+last=M[M.length-1];}
+const app=document.getElementById('app');
+
+function hero(){
+ if(!last){document.getElementById('hero').innerHTML='';return}
+ document.getElementById('hero').innerHTML=
+ `<button class="hcard" data-go="ottelu-${last.id}"><small>Viimeisin · ${fd(last.d)}</small><div class="num">${last.us}–${last.them}</div><div class="sub">${last.home?'vs':'@'} ${esc(last.opp)} · <b>${RL[last.res]==='V'?'Voitto':RL[last.res]==='H'?'Tappio':'Tasapeli'}</b></div></button>
+  <button class="hcard" data-go="taulukko"><small>Final Four -paikat · top 4</small><ol class="top4">${S.slice(0,4).map(r=>`<li class="${r[1]==='SIF'?'me':''}"><span>${r[0]}. ${esc(r[1])}</span><b>${r[6]} p</b></li>`).join('')}</ol></button>`;
+}
+function row(m,played){
+ const dt=pd(m.d);
+ const opp=played?m.opp:(m.h==='SIF'?m.a:m.h), home=played?m.home:m.h==='SIF';
+ const right=played?`<div class="r">${m.us}–${m.them}<br><span class="res ${m.res}">${RL[m.res]}</span></div>`:`<div class="r" style="font-size:16px;color:var(--mute)">${home?'Koti':'Vieras'}</div>`;
+ const tag=played?'a':'div';
+ return `<${tag} class="m" ${played?`href="#ottelu-${m.id}"`:''}><div class="d">${WD[dt.getDay()]}<b>${fd(m.d)}</b>${m.t?esc(m.t):'avoin'}</div>
+ <div><div class="t">${home?'SIF – '+esc(opp):esc(opp)+' – SIF'}</div><div class="v">${esc(m.v||'')}</div></div>${right}</${tag}>`;
+}
+let tab='tulevat';
+function vOttelut(){
+ const up=U.filter(u=>pd(u.d)>=today||!u.t);
+ const late=U.filter(u=>pd(u.d)<today&&u.t);
+ app.innerHTML=`<div class="seg"><button data-tab="tulevat" class="${tab==='tulevat'?'on':''}">Tulevat (${up.length})</button><button data-tab="pelatut" class="${tab==='pelatut'?'on':''}">Pelatut (${M.length})</button></div>
+ <div class="list">${tab==='tulevat'?up.map(u=>row(u,false)).join('')+late.map(u=>row(u,false)).join(''):M.slice().reverse().map(m=>row(m,true)).join('')}</div>
+ ${tab==='pelatut'?'<p class="note">Avaa ottelu nähdäksesi pelaaja- ja maalivahtitilastot.</p>':''}`;
+}
+function vTaulukko(){
+ const me=S.find(r=>r[1]==='SIF')||['','','','','','','0'],p5=S[4]?+S[4][6]:0;
+ app.innerHTML=`<div class="sec"><h2>Sarjataulukko</h2><div class="ffbox"><b>Final Four</b><span>Neljä parasta pääsee Final Fouriin, jonka voittajat pelaavat finaalin. SIF:n ero 5. sijaan: ${+me[6]-p5} pistettä.</span></div><div class="card scroll"><table><thead><tr><th>#</th><th>Joukkue</th><th>O</th><th>V</th><th>T</th><th>H</th><th>Maalit</th><th>+/−</th><th>P</th></tr></thead><tbody>
+ ${S.map(r=>`<tr class="${r[1]==='SIF'?'me':''} ${+r[0]<=4?'ff':''} ${+r[0]===4?'cut':''}"><td>${r[0]}</td><td>${esc(r[1])}${+r[0]<=4?'<span class="ffl">F4</span>':''}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[7]}–${r[8]}</td><td>${+r[9]>0?'+':''}${r[9]}</td><td><b>${r[6]}</b></td></tr>`).join('')}
+ </tbody></table></div><p class="note">F4 ja katkoviiva = Final Four -raja. O = ottelut, V = voitot, T = tasapelit, H = häviöt, P = pisteet.</p></div>`;
+}
+function vPelaajat(){
+ const ps=Object.values(PT).sort((a,b)=>b.g-a.g||a.n-b.n);
+ const gs=Object.values(GT);
+ app.innerHTML=`<div class="sec"><h2>Kauden pelaajatilastot</h2><div class="card scroll"><table><thead><tr><th>#</th><th>Pelaaja</th><th>O</th><th>M</th><th>M/O</th><th>7m</th><th>H</th><th>H%</th><th>2min</th></tr></thead><tbody>
+ ${ps.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(p.nm)}</td><td>${p.gp}</td><td><b>${p.g}</b></td><td>${(p.g/p.gp).toFixed(1)}</td><td>${p.p7}</td><td>${p.s}</td><td>${pct(p.g,p.s)}</td><td>${p.u||''}</td></tr>`).join('')}
+ </tbody></table></div>
+ <h2>Maalivahdit</h2><div class="card scroll"><table><thead><tr><th>#</th><th>Pelaaja</th><th>O</th><th>Torjunnat</th><th>Päästetyt</th><th>T%</th></tr></thead><tbody>
+ ${gs.map(g=>`<tr><td>${esc(g.n)}</td><td>${esc(g.nm)}</td><td>${g.gp}</td><td><b>${g.sv}</b></td><td>${g.ga}</td><td>${pct(g.sv,g.sv+g.ga)}</td></tr>`).join('')}
+ </tbody></table></div><p class="note">M = maalit, H = heitot, H% = heittoteho, 2min = jäähyt. Laskettu ${M.length} pelatusta sarjaottelusta.</p></div>`;
+}
+function ptable(arr){return `<div class="card scroll"><table><thead><tr><th>#</th><th>Pelaaja</th><th>M</th><th>7m</th><th>H</th><th>H%</th><th>2min</th></tr></thead><tbody>
+ ${arr.slice().sort((a,b)=>b.g-a.g||a.n-b.n).map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(p.nm)}</td><td><b>${p.g}</b></td><td>${p.p7||''}</td><td>${p.s}</td><td>${pct(p.g,p.s)}</td><td>${p.u||''}</td></tr>`).join('')}</tbody></table></div>`}
+function gtable(arr){return arr.length?`<div class="card scroll" style="margin-top:8px"><table><thead><tr><th>#</th><th>Maalivahti</th><th>Torj.</th><th>Päästetyt</th><th>T%</th></tr></thead><tbody>
+ ${arr.map(g=>`<tr><td>${esc(g.n)}</td><td>${esc(g.nm)}</td><td><b>${g.sv}</b></td><td>${g.ga}</td><td>${pct(g.sv,g.sv+g.ga)}</td></tr>`).join('')}</tbody></table></div>`:''}
+function bar(lbl,a,b,fmt){const t=a+b||1;return `<div class="lbl">${lbl}</div><div class="bar"><span class="num" style="font-size:18px">${fmt?fmt(a):a}</span><div class="l"><i style="width:${a/t*100}%;background:var(--green)"></i><i style="width:${b/t*100}%;background:var(--acc)"></i></div><span class="num" style="font-size:18px;text-align:right">${fmt?fmt(b):b}</span></div>`}
+function vOttelu(id){
+ const m=M.find(x=>x.id===id);if(!m){location.hash='ottelut';return}
+ const sum=(a,k)=>a.reduce((s,p)=>s+p[k],0);
+ const hs=sum(m.P[0],'s'),as=sum(m.P[1],'s');
+ const hsv=sum(m.G[0],'sv'),asv=sum(m.G[1],'sv');
+ const hu=sum(m.P[0],'u'),au=sum(m.P[1],'u');
+ app.innerHTML=`<button class="back" data-go="ottelut">← Ottelut</button>
+ <div class="card score"><div class="teams"><h3>${esc(m.h)}</h3><div class="big">${m.hs}–${m.as}</div><h3>${esc(m.a)}</h3></div>
+ <div class="meta">Puoliajat ${m.per.map(esc).join(' · ')}<br>${WD[pd(m.d).getDay()]} ${esc(m.d)} klo ${esc(m.t)} · ${esc(m.v||'')} · ottelu ${esc(m.no)}</div>
+ <div class="bars">${bar('Heitot',hs,as)}${bar('Heittoteho',m.hs/(hs||1),m.as/(as||1),x=>Math.round(x*100)+'%')}${bar('Torjunnat',hsv,asv)}${bar('2 min jäähyt',hu,au)}</div></div>
+ <div class="sec"><h2>${esc(m.h)}</h2>${ptable(m.P[0])}${gtable(m.G[0])}</div>
+ <div class="sec"><h2>${esc(m.a)}</h2>${ptable(m.P[1])}${gtable(m.G[1])}</div>`;
+ scrollTo(0,0);
+}
+function route(){
+ const h=location.hash.slice(1)||'ottelut';
+ const v=h.startsWith('ottelu-')?'ottelut':h;
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+ if(h.startsWith('ottelu-'))vOttelu(+h.slice(7));
+ else if(h==='taulukko')vTaulukko();
+ else if(h==='pelaajat')vPelaajat();
+ else vOttelut();
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;if(location.hash==='#'+'ottelut'||!location.hash)vOttelut();else location.hash='ottelut';}
+});
+addEventListener('hashchange',route);
+const foot=document.getElementById('upd');
+async function start(){
+ let d;
+ try{const r=await fetch('data.json',{cache:'no-cache'});if(!r.ok)throw 0;d=await r.json();}
+ catch(e){app.innerHTML='<p class="note">Tietojen lataus epäonnistui. Tarkista verkkoyhteys.</p>';return}
+ load(d);totals();hero();route();
+ const u=new Date(d.updated);
+ foot.textContent=`Tiedot: Aktia tulospalvelu · päivitetty ${u.getDate()}.${u.getMonth()+1}.${u.getFullYear()} klo ${String(u.getHours()).padStart(2,'0')}.${String(u.getMinutes()).padStart(2,'0')}`;
+}
+start();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+
+</body>
+</html>

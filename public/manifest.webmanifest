@@ -1,0 +1,16 @@
+{
+  "name": "SIF C-tytöt 12",
+  "short_name": "SIF CT12",
+  "description": "SIF C-tytöt 12 kilpasarja: ottelut, tilastot ja sarjataulukko",
+  "lang": "fi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a5a2c",
+  "theme_color": "#0a5a2c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
