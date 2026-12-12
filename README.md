@@ -23,9 +23,12 @@ Jos haku epäonnistuu (esim. tulospalvelun sivu muuttuu), sovellus näyttää vi
 2. **Settings → Actions → General → Workflow permissions:** valitse **Read and write permissions** (tarvitaan, jotta päivitetty `data.json` voidaan tallentaa).
 3. Käynnistä **Actions → Päivitä tiedot ja julkaise → Run workflow**.
 
-Sovellus löytyy osoitteesta `https://sift2012.github.io/sarjataulukko/`.
+Sovellus löytyy osoitteesta `https://sift2012.github.io/Sarjataulukko/`.
 
 ## Asentaminen puhelimeen
+
+Sovellus ehdottaa asennusta itse ponnahdusikkunalla (Androidilla Asenna-painike, iPhonella ohjeet). Jos ikkunan sulkee, se ei näy kahteen viikkoon, mutta asennuksen voi aloittaa sivun alalaidan linkistä *Asenna sovellus*.
+
 
 - **iPhone (Safari):** Jaa → Lisää Koti-valikkoon
 - **Android (Chrome):** valikko ⋮ → Asenna sovellus / Lisää aloitusnäytölle
